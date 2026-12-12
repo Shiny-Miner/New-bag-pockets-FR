@@ -1,0 +1,20 @@
+Bag6_ItemId_GetPocket 809A9D8 1
+Bag6_SetBagPocketsPointers 8099E44 0
+Bag6_ClearBag 809A2DC 0
+Bag6_ApplyNewEncryptionKeyToBagItems 8099DE0 1
+
+Bag6_GoToBagMenu 8107DB4 3
+Bag6_CB2_BagMenuFromStartMenu 8107EB8 0
+Bag6_CB2_BagMenuFromBattle 8107ECC 0
+Bag6_ResetBagCursorPositions 81089BC 0
+Bag6_PocketCalculateInitialCursorPosAndItemsAbove 81089F4 1
+Bag6_ItemMenu_StartFadeToExitCallback 8108B50 1
+Bag6_Bag_BeginCloseWin0Animation 8108CB4 0
+Bag6_CB2_SetUpReshowBattleScreenAfterMenu 8108CF0 0
+Bag6_MoveItemSlotInList 8108D60 3
+Bag6_Pocket_CalculateNItemsAndMaxShowed 8108DC8 1
+Bag6_ItemMenu_SetExitCallback 8108EE0 1
+Bag6_Task_ReturnToBagFromContextMenu 810A1F8 1
+Bag6_UseRegisteredKeyItemOnField 810AD10 0
+Bag6_InitOldManBag 810AF74 0
+Bag6_InitPokedudeBag 810B108 1

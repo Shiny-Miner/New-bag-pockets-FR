@@ -1,0 +1,26 @@
+#org @gText_Bag6Test_AskGive
+Bag test NPC.\pPut test items into every\npocket?
+
+#org @gText_Bag6Test_Given
+Done! Open the bag with START.\pCheck ITEMS, MEDICINE, BALLS,\nPOWER-UP, BATTLE and KEY ITEMS.
+
+#org @gText_Bag6Test_AskCheck
+Check that every test item is in\nthe right pocket?
+
+#org @gText_Bag6Test_Nothing
+No test items found.\pTalk to me again and answer\nYES to the first question.
+
+#org @gText_Bag6Test_Good
+All [BUFFER1] test items are in the\nright pockets!\pSave, reload and check again to\ntest that they persist.
+
+#org @gText_Bag6Test_Wrong
+[BUFFER1] test item(s) are in the\nwrong pocket or duplicated.\pFirst one: [BUFFER2]
+
+#org @gText_Bag6Test_AskClear
+Empty the whole bag?
+
+#org @gText_Bag6Test_Cleared
+The bag is empty.
+
+#org @gText_Bag6Test_Bye
+OK. Come back any time.
