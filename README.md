@@ -1,11 +1,6 @@
 # Vanilla FireRed bag with 6 pockets
 
-
-
 https://github.com/user-attachments/assets/f03b1796-bda1-455a-b5b1-21eb6bf4ea6d
-
-
-
 
 
 The original FireRed bag screen (same layout, bag picture, animations, context menus) now has 6 pockets:
@@ -14,6 +9,16 @@ The original FireRed bag screen (same layout, bag picture, animations, context m
 
 TM Case and Berry Pouch stay where they are (opened from KEY ITEMS), like in vanilla FireRed.
 
+Pocket|	Slots|	Vanilla
+Items|	42|	42
+Medicine|	42|	new
+Poké Balls|	13|	13
+Power-Up|	26|	new
+Battle Items|	58|	new
+Key Items|	30|	30
+TM Case|	58|	58
+Berry Pouch|	43|	43
+
 | Pocket       | Contents                                                                              |
 |--------------|---------------------------------------------------------------------------------------|
 | MEDICINE     | Potion ... Sacred Ash (HP, PP, status, revives, flutes, juice)                        |
@@ -21,6 +26,11 @@ TM Case and Berry Pouch stay where they are (opened from KEY ITEMS), like in van
 | BATTLE ITEMS | Guard Spec., Dire Hit, X items, Poke Doll, Fluffy Tail + every other item with a hold effect |
 
 Edit `sPocketRanges` in `src/bag6/bag6_pockets.c` to move items.
+
+# How to compile
+Same build as CFRU injections (requires python and devkitarm)
+then run python scripts//make.py
+Join here to ask me: https://discord.gg/zqphPZSzhn
 
 ## Save data
 Vanilla pockets are untouched. The new pockets live in SaveBlock1 bytes the retail game never uses (already inside the save, no save code patched):
