@@ -9,15 +9,15 @@ The original FireRed bag screen (same layout, bag picture, animations, context m
 
 TM Case and Berry Pouch stay where they are (opened from KEY ITEMS), like in vanilla FireRed.
 
-Pocket|	Slots|	Vanilla
-Items|	42|	42
-Medicine|	42|	new
-Poké Balls|	13|	13
-Power-Up|	26|	new
-Battle Items|	58|	new
-Key Items|	30|	30
-TM Case|	58|	58
-Berry Pouch|	43|	43
+Pocket |	Slots |	Vanilla 
+Items|	42 |	42 
+Medicine |	42 |	new 
+Poké Balls |	13 |	13 
+Power-Up |	26 |	new 
+Battle Items |	58 |	new 
+Key Items|	30 |	30 
+TM Case |	58 |	58 
+Berry Pouch |	43 |	43 
 
 | Pocket       | Contents                                                                              |
 |--------------|---------------------------------------------------------------------------------------|
