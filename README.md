@@ -1,43 +1,36 @@
-# INFO
-This code just makes your party pokemon to be shown in tm case , only for FIRE RED BINARY.
+# Vanilla FireRed bag with 6 pockets
 
-## Build Instructions
 
-Build the same as the CFRU:  `python scripts/make.py`
 
-Alternatively, you can download the code as a .zip file from the arrow above.  You can navigate to whichever branch for whichever feature you would like to check out as well.
+The original FireRed bag screen (same layout, bag picture, animations, context menus) now has 6 pockets:
 
-### Adding your ROM
+    ITEMS  |  MEDICINE  |  POKE BALLS  |  POWER-UP  |  BATTLE ITEMS  |  KEY ITEMS      (L / R to switch)
 
-Copy your ROM to this directory and rename it `BPRE0.gba`.
+TM Case and Berry Pouch stay where they are (opened from KEY ITEMS), like in vanilla FireRed.
 
-#### Configuration
+| Pocket       | Contents                                                                              |
+|--------------|---------------------------------------------------------------------------------------|
+| MEDICINE     | Potion ... Sacred Ash (HP, PP, status, revives, flutes, juice)                        |
+| POWER-UP     | HP Up ... PP Max (vitamins, Rare Candy, PP Up/Max), stones, King's Rock, Metal Coat, Dragon Scale, Up-Grade, Deep Sea Tooth/Scale |
+| BATTLE ITEMS | Guard Spec., Dire Hit, X items, Poke Doll, Fluffy Tail + every other item with a hold effect |
 
-##### Compile Time Constants
+Edit `sPocketRanges` in `src/bag6/bag6_pockets.c` to move items.
 
-Open [scripts/make.py](https://github.com/BluRosie/firegold-code/blob/template/scripts/make.py#L12) in a text editor to set some compile-time configuration.
+## Save data
+Vanilla pockets are untouched. The new pockets live in SaveBlock1 bytes the retail game never uses (already inside the save, no save code patched):
+`0x348C` (unused_348C, 400 bytes) = MEDICINE 42 + BATTLE ITEMS 58 slots, `0x2F18` (oldMan + dewfordTrends, 104 bytes) = POWER-UP 26 slots.
+Items an old save keeps in the ITEMS pocket are moved to their pocket when the bag opens. Change the `*_OFFSET` / `*_SLOTS` values in
+`bag6_pockets.c` / `bag6_defs.h` if another patch uses those bytes.
 
-The build system is smart enough to find enough free space on its own, and if you want it to be inserted at a particular address, you can specify it by updating the definition of `OFFSET_TO_PUT`:
 
-```python
-OFFSET_TO_PUT = 0x1C88650
-SEARCH_FREE_SPACE = True   # Set to True if you want the script to search for free space
-                           # Set to False if you don't want to search for free space as you for example update the engine
-```
+## Test NPC (eventscripts)
+`eventscripts` hooks `EventScript_Bag6_Test` (assembly/overworld_scripts/bag6_test.s) onto Pallet Town person event 1
+(`npc 3 0 1 ...`; change the numbers to use another NPC). Talk to the NPC:
+1. **YES** to the first question: 68 test items are put in the bag (6 ITEMS, 15 MEDICINE, 19 POWER-UP, 16 BATTLE ITEMS, 5 POKE BALLS, 5 KEY ITEMS, plus a TM and a berry for the TM Case / Berry Pouch). Press START > BAG and look at every pocket.
+2. **NO**, then **YES** to the second question: `Bag6_Test_CheckBag` (src/bag6/bag6_test.c) checks that every test item is stored once, in the right pocket. Run it again after saving and reloading to test that the new pockets persist, and after loading an old save to test the migration.
+3. **NO, NO**, then **YES**: empties all 8 pockets so you can start over.
+The first question also gives a Potion, a Rare Candy and an X Attack through the normal item message, so you can read the "put in the ... POCKET" text for each new pocket.
+Things to try: switch pockets with L/R and D-pad, use / toss / give / register items from each pocket, sell in a shop, deposit to the PC, open the bag in battle, Old Man / Pokedude tutorials.
 
-The build system will use `OFFSET_TO_PUT` to determine where in the ROM it should start looking for free space if `SEARCH_FREE_SPACE` is `True`.  Otherwise, the build system places the code to insert directly at `OFFSET_TO_PUT`.
-
-#### Building the project itself
-
-Once you're ready, run:
-
-```shell
-$ python scripts/make.py
-```
-
-This won't actually modify `BPRE0.gba`, instead your output will be in `test.gba`. Naturally, test it in an emulator before continuing.
-
-### Credits
-
-Blurose for this template he took out from CFRU and Greenphx for his awesome code
-Skeli made the [build system used in the CFRU](https://github.com/Skeli789/Complete-Fire-Red-Upgrade) which is used here.
+## Credits
+Shiny Miner
